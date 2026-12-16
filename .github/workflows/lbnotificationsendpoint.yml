@@ -5,11 +5,13 @@ on:
     branches:
     - main
 
+  workflow_dispatch:
+
 env:
-  AZURE_FUNCTIONAPP_PACKAGE_PATH: Notifications.Endpoint/published
+  AZURE_FUNCTIONAPP_PACKAGE_PATH: './Notifications.Endpoint/Notifications.Endpoint'
   DOTNET_VERSION: '8.0.x'
 
-  jobs:
+jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
@@ -35,4 +37,4 @@ env:
           app-name: 'media-management-new'
           slot-name: 'Production'
           package: '${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}/output'
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_D6B2C2826DE14A3F9851D89F7E0C68B4 }}
+          publish-profile: ${{ secrets.FUNCTION_APP_PUBLISH_PROFILE }}
